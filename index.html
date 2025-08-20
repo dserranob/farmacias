@@ -1,0 +1,477 @@
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Inventarios - Farmacia</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-pills"></i>
+                    <h1>FarmaSys</h1>
+                </div>
+                <nav class="nav">
+                    <button class="nav-btn active" data-section="inventory">
+                        <i class="fas fa-boxes"></i>
+                        Inventario
+                    </button>
+                    <button class="nav-btn" data-section="movements">
+                        <i class="fas fa-exchange-alt"></i>
+                        Movimientos
+                    </button>
+                    <button class="nav-btn" data-section="kardex">
+                        <i class="fas fa-file-alt"></i>
+                        Kardex
+                    </button>
+                    <button class="nav-btn" data-section="reports">
+                        <i class="fas fa-chart-bar"></i>
+                        Reportes
+                    </button>
+                    <button class="nav-btn" data-section="company">
+                        <i class="fas fa-building"></i>
+                        Empresa
+                    </button>
+                    <button class="nav-btn" data-section="backup">
+                        <i class="fas fa-cloud-arrow-up"></i>
+                        Respaldo
+                    </button>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main">
+            <!-- Inventory Section -->
+            <section id="inventory" class="section active">
+                <div class="section-header">
+                    <h2>Gestión de Inventario</h2>
+                    <div class="actions">
+                        <button class="btn btn-secondary" id="downloadTemplateBtn">
+                            <i class="fas fa-download"></i>
+                            Descargar Plantilla
+                        </button>
+                        <button class="btn btn-secondary" id="importBtn">
+                            <i class="fas fa-upload"></i>
+                            Importar Excel
+                        </button>
+                        <button class="btn btn-primary" id="addProductBtn">
+                            <i class="fas fa-plus"></i>
+                            Nuevo Producto
+                        </button>
+                    </div>
+                </div>
+
+                <div class="filters">
+                    <input type="text" id="searchProduct" placeholder="Buscar producto..." class="search-input">
+                    <select id="categoryFilter" class="filter-select">
+                        <option value="">Todas las categorías</option>
+                        <option value="antibioticos">Antibióticos</option>
+                        <option value="analgesicos">Analgésicos</option>
+                        <option value="vitaminas">Vitaminas</option>
+                        <option value="otros">Otros</option>
+                    </select>
+                </div>
+
+                <div class="table-container">
+                    <table id="inventoryTable" class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Código</th>
+                                <th>Descripción</th>
+                                <th>Categoría</th>
+                                <th>Stock Actual</th>
+                                <th>Stock Mínimo</th>
+                                <th>Precio Unitario (Bs)</th>
+                                <th>Lote</th>
+                                <th>Vencimiento</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="inventoryTableBody">
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Movements Section -->
+            <section id="movements" class="section">
+                <div class="section-header">
+                    <h2>Movimientos de Inventario</h2>
+                    <button class="btn btn-primary" id="addMovementBtn">
+                        <i class="fas fa-plus"></i>
+                        Nuevo Movimiento
+                    </button>
+                </div>
+
+                <div class="movement-cards">
+                    <div class="movement-card">
+                        <div class="movement-type entry">Entrada</div>
+                        <div class="movement-form">
+                            <select id="productSelect" class="form-select">
+                                <option value="">Seleccionar producto</option>
+                            </select>
+                            <input type="number" id="quantityEntry" placeholder="Cantidad" class="form-input">
+                            <input type="number" id="unitCostEntry" placeholder="Costo unitario (Bs)" step="0.01" class="form-input">
+                            <input type="text" id="documentEntry" placeholder="Nro. Documento" class="form-input">
+                            <input type="text" id="lotEntry" placeholder="Lote" class="form-input">
+                            <input type="date" id="expiryEntry" class="form-input">
+                            <button class="btn btn-success" id="processEntryBtn">
+                                <i class="fas fa-arrow-down"></i>
+                                Procesar Entrada
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="movement-card">
+                        <div class="movement-type exit">Salida</div>
+                        <div class="movement-form">
+                            <select id="productSelectExit" class="form-select">
+                                <option value="">Seleccionar producto</option>
+                            </select>
+                            <input type="number" id="quantityExit" placeholder="Cantidad" class="form-input">
+                            <input type="text" id="documentExit" placeholder="Nro. Documento" class="form-input">
+                            <button class="btn btn-danger" id="processExitBtn">
+                                <i class="fas fa-arrow-up"></i>
+                                Procesar Salida
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table id="movementsTable" class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Fecha</th>
+                                <th>Código</th>
+                                <th>Descripción</th>
+                                <th>Tipo</th>
+                                <th>Cantidad</th>
+                                <th>Costo Unit. (Bs)</th>
+                                <th>Total (Bs)</th>
+                                <th>Documento</th>
+                                <th>Lote</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="movementsTableBody">
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Kardex Section -->
+            <section id="kardex" class="section">
+                <div class="section-header">
+                    <h2>Kardex - Promedio Ponderado</h2>
+                    <div class="actions">
+                        <select id="kardexProductSelect" class="form-select">
+                            <option value="">Seleccionar producto</option>
+                        </select>
+                        <button class="btn btn-primary" id="generateKardexBtn">
+                            <i class="fas fa-file-alt"></i>
+                            Generar Kardex
+                        </button>
+                    </div>
+                </div>
+
+                <div id="kardexContent" class="kardex-content" style="display: none;">
+                    <div class="kardex-header">
+                        <h3 id="kardexProductName"></h3>
+                        <p id="kardexProductCode"></p>
+                    </div>
+                    
+                    <div class="table-container">
+                        <table id="kardexTable" class="data-table">
+                            <thead>
+                                <tr>
+                                    <th rowspan="2">Fecha</th>
+                                    <th rowspan="2">Detalle</th>
+                                    <th rowspan="2">Doc.</th>
+                                    <th colspan="3">Entradas</th>
+                                    <th colspan="3">Salidas</th>
+                                    <th colspan="3">Saldos</th>
+                                </tr>
+                                <tr>
+                                    <th>Cant.</th>
+                                    <th>C.U.</th>
+                                    <th>Total</th>
+                                    <th>Cant.</th>
+                                    <th>C.U.</th>
+                                    <th>Total</th>
+                                    <th>Cant.</th>
+                                    <th>C.U.</th>
+                                    <th>Total</th>
+                                </tr>
+                            </thead>
+                            <tbody id="kardexTableBody">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Reports Section -->
+            <section id="reports" class="section">
+                <div class="section-header">
+                    <h2>Reportes</h2>
+                </div>
+
+                <div class="reports-grid">
+                    <div class="report-card">
+                        <div class="report-icon">
+                            <i class="fas fa-file-pdf"></i>
+                        </div>
+                        <h3>Reporte de Inventario</h3>
+                        <p>Genera un reporte completo del inventario actual</p>
+                        <button class="btn btn-primary" id="inventoryPdfBtn">
+                            Generar PDF
+                        </button>
+                    </div>
+
+                    <div class="report-card">
+                        <div class="report-icon">
+                            <i class="fas fa-file-excel"></i>
+                        </div>
+                        <h3>Exportar Inventario</h3>
+                        <p>Exporta el inventario a Excel</p>
+                        <button class="btn btn-success" id="inventoryExcelBtn">
+                            Exportar Excel
+                        </button>
+                    </div>
+
+                    <div class="report-card">
+                        <div class="report-icon">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <h3>Productos por Vencer</h3>
+                        <p>Lista de productos próximos a vencer</p>
+                        <button class="btn btn-warning" id="expiryReportBtn">
+                            Generar Reporte
+                        </button>
+                    </div>
+
+                    <div class="report-card">
+                        <div class="report-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3>Movimientos por Período</h3>
+                        <p>Reporte de movimientos en un período específico</p>
+                        <div class="date-range">
+                            <input type="date" id="startDate" class="form-input">
+                            <input type="date" id="endDate" class="form-input">
+                        </div>
+                        <button class="btn btn-primary" id="movementsReportBtn">
+                            Generar Reporte
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Company Section -->
+            <section id="company" class="section">
+                <div class="section-header">
+                    <h2>Datos de la Empresa</h2>
+                </div>
+                <div class="table-container" style="padding:1.5rem;">
+                    <form id="companyForm" class="modal-body" style="padding:0;">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Nombre de la Empresa</label>
+                                <input type="text" id="companyName" required class="form-input" placeholder="Ej: Farmacia Central SRL">
+                            </div>
+                            <div class="form-group">
+                                <label>NIT</label>
+                                <input type="text" id="companyNIT" class="form-input" placeholder="Ej: 123456789">
+                            </div>
+                            <div class="form-group">
+                                <label>Dirección</label>
+                                <input type="text" id="companyAddress" class="form-input" placeholder="Calle, número, ciudad">
+                            </div>
+                            <div class="form-group">
+                                <label>Teléfono</label>
+                                <input type="text" id="companyPhone" class="form-input" placeholder="Ej: 777-00000">
+                            </div>
+                            <div class="form-group">
+                                <label>Email</label>
+                                <input type="email" id="companyEmail" class="form-input" placeholder="correo@empresa.com">
+                            </div>
+                            <div class="form-group">
+                                <label>Sitio Web</label>
+                                <input type="url" id="companyWebsite" class="form-input" placeholder="https://...">
+                            </div>
+                            <div class="form-group" style="grid-column: 1 / -1;">
+                                <label>Logo (URL pública)</label>
+                                <input type="url" id="companyLogoUrl" class="form-input" placeholder="https://example.com/logo.png">
+                                <small class="text-muted">Sugerencia: use un enlace público. No se usan imágenes base64.</small>
+                            </div>
+                        </div>
+                        <div class="modal-actions">
+                            <button type="button" class="btn btn-secondary" id="resetCompanyBtn">Restablecer</button>
+                            <button type="submit" class="btn btn-primary" id="saveCompanyBtn">Guardar</button>
+                        </div>
+                    </form>
+                    <div class="company-preview" style="margin-top:1.5rem; display:flex; align-items:center; gap:1rem;">
+                        <img id="companyLogoPreview" alt="Logo" style="width:64px;height:64px;object-fit:contain;border:1px solid var(--border-color);border-radius:0.5rem;background:#fff;">
+                        <div>
+                            <strong id="companyPreviewName">Sin nombre</strong>
+                            <div class="text-muted" id="companyPreviewNIT">NIT: -</div>
+                            <div class="text-muted" id="companyPreviewContact">-</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Backup Section -->
+            <section id="backup" class="section">
+                <div class="section-header">
+                    <h2>Respaldo y Restauración</h2>
+                    <div class="actions">
+                        <button class="btn btn-primary" id="createBackupBtn">
+                            <i class="fas fa-file-zipper"></i>
+                            Crear Respaldo (ZIP)
+                        </button>
+                        <button class="btn btn-secondary" id="importBackupBtn">
+                            <i class="fas fa-upload"></i>
+                            Importar Respaldo (ZIP)
+                        </button>
+                        <button class="btn btn-success" id="shareBackupBtn">
+                            <i class="fas fa-share-nodes"></i>
+                            Compartir Respaldo
+                        </button>
+                    </div>
+                </div>
+                <div class="table-container" style="padding:1.5rem;">
+                    <p class="text-muted">
+                        Este módulo permite exportar todos los datos (productos, movimientos, empresa) a un archivo ZIP
+                        para descargarlos, compartirlos o restaurarlos en otro ordenador.
+                    </p>
+                    <ul class="text-muted" style="margin-top:0.5rem; padding-left:1rem;">
+                        <li>El respaldo incluye metadatos y versión del esquema.</li>
+                        <li>Para restaurar, seleccione un archivo ZIP generado por este sistema.</li>
+                    </ul>
+                </div>
+            </section>
+        </main>
+
+        <!-- Modal for Add/Edit Product -->
+        <div id="productModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 id="modalTitle">Nuevo Producto</h3>
+                    <button class="modal-close" id="closeModal">&times;</button>
+                </div>
+                <form id="productForm" class="modal-body">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Código</label>
+                            <input type="text" id="productCode" required class="form-input">
+                        </div>
+                        <div class="form-group">
+                            <label>Descripción</label>
+                            <input type="text" id="productDescription" required class="form-input">
+                        </div>
+                        <div class="form-group">
+                            <label>Categoría</label>
+                            <select id="productCategory" required class="form-select">
+                                <option value="">Seleccionar</option>
+                                <option value="antibioticos">Antibióticos</option>
+                                <option value="analgesicos">Analgésicos</option>
+                                <option value="vitaminas">Vitaminas</option>
+                                <option value="otros">Otros</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Stock Mínimo</label>
+                            <input type="number" id="productMinStock" required class="form-input">
+                        </div>
+                    </div>
+                    <div class="modal-actions">
+                        <button type="button" class="btn btn-secondary" id="cancelBtn">Cancelar</button>
+                        <button type="submit" class="btn btn-primary">Guardar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Modal for Edit Movement -->
+        <div id="movementModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 id="movementModalTitle">Editar Movimiento</h3>
+                    <button class="modal-close" id="closeMovementModal">&times;</button>
+                </div>
+                <form id="movementForm" class="modal-body">
+                    <input type="hidden" id="movementId">
+                    <div class="form-group">
+                        <label>Producto</label>
+                        <select id="movementProduct" required class="form-select" disabled>
+                            <!-- Populated by JS -->
+                        </select>
+                    </div>
+                    <div class="form-grid" style="margin-bottom: 1rem;">
+                        <div class="form-group">
+                            <label>Tipo</label>
+                            <input type="text" id="movementType" class="form-input" disabled>
+                        </div>
+                        <div class="form-group">
+                            <label>Fecha</label>
+                            <input type="datetime-local" id="movementDate" required class="form-input">
+                        </div>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Cantidad</label>
+                            <input type="number" id="movementQuantity" required class="form-input" min="1">
+                        </div>
+                         <div class="form-group" id="movementUnitCostContainer">
+                            <label>Costo Unitario (Bs)</label>
+                            <input type="number" id="movementUnitCost" step="0.01" class="form-input" min="0">
+                        </div>
+                    </div>
+                    <div class="form-grid" id="entryFields">
+                        <div class="form-group">
+                            <label>Lote</label>
+                            <input type="text" id="movementLot" class="form-input">
+                        </div>
+                        <div class="form-group">
+                            <label>Vencimiento</label>
+                            <input type="date" id="movementExpiry" class="form-input">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Nro. Documento</label>
+                        <input type="text" id="movementDocument" required class="form-input">
+                    </div>
+                    <div class="modal-actions" style="margin-top: 2rem;">
+                        <button type="button" class="btn btn-secondary" id="cancelMovementBtn">Cancelar</button>
+                        <button type="submit" class="btn btn-primary">Guardar Cambios</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- File Input for Import -->
+        <input type="file" id="fileInput" accept=".xlsx,.xls" style="display: none;">
+        <input type="file" id="backupFileInput" accept=".zip" style="display:none;">
+    </div>
+
+    <script type="importmap">
+    {
+        "imports": {
+            "jspdf": "https://esm.sh/jspdf@2.5.1",
+            "xlsx": "https://esm.sh/xlsx@0.18.5",
+            "jspdf-autotable": "https://esm.sh/jspdf-autotable@3.5.31",
+            "jszip": "https://esm.sh/jszip@3.10.1"
+        }
+    }
+    </script>
+    <script src="app.js" type="module"></script>
+</body>
+</html>
